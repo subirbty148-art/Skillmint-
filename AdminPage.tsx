@@ -1352,42 +1352,7 @@ export const AdminPage: React.FC = () => {
                       <div className="text-[11px] text-slate-400">Registered {formatDateTime(r.createdAt)}</div>
                     </div>
 
-                    {(r.status === 'registered' || r.status === 'qualified') && (
-                      <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        <input
-                          type="number"
-                          min={1}
-                          placeholder={`₹${settings.referralBonusDefault || 50}`}
-                          value={referralRewardById[r.id] || ''}
-                          onChange={(e) => setReferralRewardById((prev) => ({ ...prev, [r.id]: e.target.value }))}
-                          className="min-h-[40px] px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-xl w-28"
-                        />
-                        <button
-                          type="button"
-                          disabled={busyId === r.id}
-                          onClick={() => handleReferralDecision(r.id, 'rewarded')}
-                          className="min-h-[40px] px-3.5 py-2 bg-emerald-700 text-white text-xs font-semibold rounded-xl hover:bg-emerald-800 disabled:opacity-50"
-                        >
-                          Credit Reward
-                        </button>
-                        <button
-                          type="button"
-                          disabled={busyId === r.id}
-                          onClick={() => handleReferralDecision(r.id, 'rejected')}
-                          className="min-h-[40px] px-3.5 py-2 bg-red-600 text-white text-xs font-semibold rounded-xl hover:bg-red-700 disabled:opacity-50"
-                        >
-                          Reject
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
+              
       {/* TAB 4: USERS & BALANCES */}
       {tab === 'users' && (
         <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
