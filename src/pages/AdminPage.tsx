@@ -1747,7 +1747,7 @@ const handlePlanQrUpload = async (file?: File) => {
                   <div className="space-y-2.5">
                     <label className="text-xs font-bold text-slate-900">Course Price (₹)</label>
                     <div className="flex flex-wrap gap-2">
-                      {[100, 200, 400].map((preset) => (
+                      {[100, 200, 400, 1000, 2000, 5000, 10000].map((preset) => (
                         <button
                           key={preset}
                           type="button"
