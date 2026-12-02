@@ -1771,9 +1771,9 @@ const handlePlanQrUpload = async (file?: File) => {
                       className="w-full min-h-[44px] px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl"
                     />
                     <div className="text-[11px] font-mono text-emerald-700">
-                      50% Referrer Commission: {formatINR(Math.round(Number(editingCourse.price || 0) * 50) / 100)} ·
-                      Platform: {formatINR(Number(editingCourse.price || 0) - Math.round(Number(editingCourse.price || 0) * 50) / 100)}
-                    </div>
+  {([1000, 2000, 5000, 10000].includes(Number(editingCourse.price || 0)) ? 80 : 50)}% Referrer Commission: {formatINR(Math.round(Number(editingCourse.price || 0) * ([1000, 2000, 5000, 10000].includes(Number(editingCourse.price || 0)) ? 80 : 50)) / 100)} ·
+  Platform: {formatINR(Number(editingCourse.price || 0) - Math.round(Number(editingCourse.price || 0) * ([1000, 2000, 5000, 10000].includes(Number(editingCourse.price || 0)) ? 80 : 50)) / 100)}
+</div>
                     <div className="space-y-1 pt-1">
                       <label className="text-xs font-semibold text-slate-700">Course UPI ID (optional)</label>
                       <input
