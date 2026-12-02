@@ -677,7 +677,8 @@ export const CoursesPage: React.FC = () => {
           .map((course) => {
             const hasAccess = Boolean(profile && (profile.courseAccess || []).includes(course.id));
             const effectivePrice = resolveCoursePrice(course, plans);
-            const commission50 = Math.round(effectivePrice * 50) / 100;
+            const commissionRate = [1000, 2000, 5000, 10000].includes(effectivePrice) ? 0.8 : 0.5;
+const commission50 = Math.round(effectivePrice * commissionRate);
             const shareUrl = profile
               ? `${window.location.origin}/courses/${course.id}?ref=${profile.referralCode}`
               : '';
