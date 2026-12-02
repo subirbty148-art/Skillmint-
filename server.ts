@@ -496,10 +496,16 @@ async function startServer() {
         validReferrerName = String(refCodeSnap.data.ownerName || '');
       }
 
-      // Server-computed 50% direct referral commission
-      const commissionRate = validReferrerUid ? 0.5 : 0;
-      const commissionAmount = validReferrerUid ? Math.round(authoritativePrice * 50) / 100 : 0;
-      const platformShare = Math.round((authoritativePrice - commissionAmount) * 100) / 100;
+      // Server-computed course referral commission
+const highCommissionPrices = [1000, 2000, 5000, 10000];
+const courseCommissionRate = highCommissionPrices.includes(authoritativePrice) ? 0.8 : 0.5;
+
+const commissionRate = validReferrerUid ? courseCommissionRate : 0;
+const commissionAmount = validReferrerUid
+  ? Math.round(authoritativePrice * courseCommissionRate * 100) / 100
+  : 0;
+
+const platformShare = Math.round((authoritativePrice - commissionAmount) * 100) / 100;
 
       const orderId = makeServerId('ORD');
       const screenshotStorageType = cleanScreenshot.startsWith('data:')
