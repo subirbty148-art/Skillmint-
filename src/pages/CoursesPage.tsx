@@ -497,7 +497,7 @@ export const CoursesPage: React.FC = () => {
                     <h2 className="text-lg font-bold">Unlock Course · {formatINR(effectivePrice)}</h2>
                     <p className="text-xs text-slate-200 leading-relaxed">
                       Purchase this course via UPI QR to unlock all {activeCourse.lessons.length} video lessons after
-                      Admin verification, or activate an eligible membership plan.
+                      Your lessons will unlock after admin verification.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-2.5">
                       <button
