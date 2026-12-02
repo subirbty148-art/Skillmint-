@@ -508,12 +508,7 @@ export const CoursesPage: React.FC = () => {
                         <CreditCard className="w-4 h-4" aria-hidden="true" />
                         <span>Buy Course ({formatINR(effectivePrice)})</span>
                       </button>
-                      <Link
-                        to="/plans"
-                        className="inline-flex min-h-[44px] px-4 py-2.5 bg-slate-900 text-white text-xs font-semibold rounded-xl hover:bg-slate-800 items-center justify-center"
-                      >
-                        Membership Plans
-                      </Link>
+                      
                     </div>
                   </div>
                 </div>
