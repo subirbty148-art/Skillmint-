@@ -530,7 +530,7 @@ const courseCommission = Math.round(effectivePrice * courseCommissionRate);
                   <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-semibold text-slate-900">
-                        Affiliate Commission: Earn 50% ({formatINR(courseCommission)}) per direct verified sale
+                       Affiliate Commission: Earn {Math.round(courseCommissionRate * 100)}% ({formatINR(courseCommission)}) per direct verified sale
                       </span>
                       <span className="font-mono text-slate-500">Your Code: {profile.referralCode}</span>
                     </div>
