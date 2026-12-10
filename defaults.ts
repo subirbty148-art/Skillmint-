@@ -15,7 +15,9 @@ export const DEFAULT_COURSES: Course[] = [
     imageUrl: courseDigitalImg,
     category: 'Digital Marketing',
     instructor: 'Aarav Kulkarni',
-    planIdRequired: 'plan_starter',
+price: 1000,
+planIdRequired: 'plan_starter',
+    
     isActive: true,
     lessons: [
       {
@@ -49,7 +51,8 @@ export const DEFAULT_COURSES: Course[] = [
     imageUrl: courseFreelanceImg,
     category: 'Freelancing',
     instructor: 'Meera Deshmukh',
-    planIdRequired: 'plan_pro',
+price: 2999,
+planIdRequired: 'plan_pro',
     isActive: true,
     lessons: [
       {
