@@ -670,7 +670,13 @@ const courseCommission = commissionByCoursePrice[effectivePrice] || 0;
           .map((course) => {
             const hasAccess = Boolean(profile && (profile.courseAccess || []).includes(course.id));
             const effectivePrice = resolveCoursePrice(course, plans);
-            const commission50 = Math.round(effectivePrice * 50) / 100;
+            const catalogCommissionByPrice: Record<number, number> = {
+  1000: 700,
+  2999: 2099,
+};
+
+const courseReferralCommission =
+  catalogCommissionByPrice[effectivePrice] || 0;
             const shareUrl = profile
               ? `${window.location.origin}/courses/${course.id}?ref=${profile.referralCode}`
               : '';
