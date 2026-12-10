@@ -748,10 +748,9 @@ const platformShare = Math.round(
               String(buyerSnap.data.email || '').toLowerCase();
             if (!sameEmail) {
           const approvedCommissionByPrice: Record<number, number> = {
-  1000: 700,
-  2999: 2099,
+  1000: 800,
+  2999: 1500,
 };
-
 commission = approvedCommissionByPrice[authoritativePrice] || 0;
             } else {
               referrerSnap = null;
