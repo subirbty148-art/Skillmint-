@@ -639,8 +639,8 @@ const courseCommission = commissionByCoursePrice[effectivePrice] || 0;
       <div className="space-y-2">
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Online Courses & Affiliate Catalog</h1>
         <p className="text-sm text-slate-600 max-w-2xl">
-          Purchase individual skill courses via direct UPI QR or share your personal course referral link to earn a 50%
-          verified affiliate commission on direct referrals.
+          Purchase individual skill courses via direct UPI QR or share your personal course referral link to earn a fixed
+referral commission on verified direct referrals.
         </p>
       </div>
 
