@@ -855,23 +855,23 @@ commission = approvedCommissionByPrice[authoritativePrice] || 0;
                 amount: commission,
                 balanceType: 'wallet',
                 direction: 'credit',
-                title: `50% Course Commission · ${order.courseTitle} (${order.buyerName})`.slice(0, 160),
-                referenceId: cleanOrderId,
-                status: 'completed',
-              },
-              ['createdAt']
-            ),
-            buildCreateWrite(
-              `notifications/${refNotifId}`,
-              {
-                id: refNotifId,
-                userId: referrerUid,
-                title: '50% Course Referral Commission Credited',
-                message: `₹${commission} (50% of ₹${authoritativePrice}) has been credited to your Wallet Balance after ${order.buyerName}'s purchase of "${order.courseTitle}" was verified.`.slice(0, 600),
-                type: 'success',
-              },
-              ['createdAt']
-            )
+                title: `Course Referral Commission · $DIL7 ($DIL8)`.slice(0, 160),
+referenceId: cleanOrderId,
+status: 'completed',
+},
+['createdAt']
+),
+buildCreateWrite(
+  `notifications/$DIL9`,
+  {
+    id: refNotifId,
+    userId: referrerUid,
+    title: 'Course Referral Commission Credited',
+    message: `₹$DIL10 referral commission for the ₹$DIL11 course has been credited to your Wallet Balance after $DIL12's purchase was verified.`.slice(0, 600),
+    type: 'success',
+  },
+  ['createdAt']
+)
           );
 
           if (!refDocSnap) {
