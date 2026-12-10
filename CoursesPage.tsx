@@ -671,8 +671,8 @@ referral commission on verified direct referrals.
             const hasAccess = Boolean(profile && (profile.courseAccess || []).includes(course.id));
             const effectivePrice = resolveCoursePrice(course, plans);
             const catalogCommissionByPrice: Record<number, number> = {
-  1000: 700,
-  2999: 2099,
+  1000: 800,
+  2999: 1500,
 };
 
 const courseReferralCommission =
