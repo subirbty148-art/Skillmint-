@@ -713,7 +713,7 @@ const courseCommission = commissionByCoursePrice[effectivePrice] || 0;
                     <div className="text-xs text-slate-500">Instructor: {course.instructor}</div>
                     {effectivePrice > 0 && (
                       <div className="text-xs font-semibold text-emerald-700 font-mono">
-                        50% Referral Commission: {formatINR(commission50)}
+                        Referral Commission: {formatINR(courseReferralCommission)}
                       </div>
                     )}
                   </div>
