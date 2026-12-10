@@ -430,7 +430,7 @@ export const CoursesPage: React.FC = () => {
     const hasAccess = Boolean(profile && (profile.courseAccess || []).includes(activeCourse.id));
     const currentLesson = activeCourse.lessons[selectedLessonIndex] || activeCourse.lessons[0];
     const effectivePrice = resolveCoursePrice(activeCourse, plans);
-    const courseCommission = Math.round(effectivePrice * 50) / 100;
+const courseCommission = Math.round(effectivePrice * 0.7);
     const affiliateCourseUrl = profile
       ? `${window.location.origin}/courses/${activeCourse.id}?ref=${profile.referralCode}`
       : '';
