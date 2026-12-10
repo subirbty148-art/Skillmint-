@@ -497,16 +497,22 @@ async function startServer() {
       }
 
       // Server-computed course referral commission
-const highCommissionPrices = [1000, 2000, 5000, 10000];
-const courseCommissionRate = highCommissionPrices.includes(authoritativePrice) ? 0.8 : 0.5;
+const commissionByCoursePrice: Record<number, number> = {
+  1000: 700,
+  2999: 2099,
+};
 
-const commissionRate = validReferrerUid ? courseCommissionRate : 0;
-const commissionAmount = validReferrerUid
-  ? Math.round(authoritativePrice * courseCommissionRate * 100) / 100
+const configuredCommission = commissionByCoursePrice[authoritativePrice] || 0;
+
+const commissionAmount = validReferrerUid ? configuredCommission : 0;
+
+const commissionRate = commissionAmount > 0
+  ? commissionAmount / authoritativePrice
   : 0;
 
-const platformShare = Math.round((authoritativePrice - commissionAmount) * 100) / 100;
-
+const platformShare = Math.round(
+  (authoritativePrice - commissionAmount) * 100
+) / 100;
       const orderId = makeServerId('ORD');
       const screenshotStorageType = cleanScreenshot.startsWith('data:')
         ? 'inline_compressed'
