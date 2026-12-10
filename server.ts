@@ -779,7 +779,7 @@ commission = approvedCommissionByPrice[authoritativePrice] || 0;
             {
               status: 'approved',
               coursePrice: authoritativePrice,
-              commissionRate: commission > 0 ? 0.5 : 0,
+              commissionRate: commission > 0 ? commission / authoritativePrice : 0,
               commissionAmount: commission,
               platformShare,
               commissionStatus: commission > 0 ? 'paid' : 'none',
